@@ -20,7 +20,7 @@ h1{font-weight:200;font-size:44px;line-height:1.05;margin:28px 0 14px}small{font
 <p id="nota"><a href="../">Înapoi la pagina demo</a></p>
 <div id="strat" hidden><div class="sus"><span id="spune"></span><button class="pill" id="iesi">Ieși</button></div><div><button class="pill" id="muta" hidden>Mută piesa</button><div id="nume"></div><div id="glz"></div></div></div>
 <script type="module">
-if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||document.createElement('a').relList.supports('ar')){document.getElementById('ios').hidden=false;document.getElementById('cum').textContent='După ce piesa stă pe perete, atinge-o. La fiecare atingere trece la glazura următoare.'}
-else if(new URLSearchParams(location.search).has('proba')||await navigator.xr?.isSessionSupported('immersive-ar').catch(()=>false)){await import('./android.js');document.getElementById('android').hidden=false;document.getElementById('cum').textContent='Pune piesa pe perete, apoi alege glazura de jos. AR-ul rămâne deschis.'}
-else if(/android/i.test(navigator.userAgent)) document.getElementById('cum').textContent='Telefonul sau browserul acesta nu are AR în pagină. Încearcă în Chrome.';
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||document.createElement('a').relList.supports('ar')){document.getElementById('ios').hidden=false;document.getElementById('cum').textContent='După ce ai pus piesa pe perete, atinge-o ca să treacă la glazura următoare.'}
+else if(new URLSearchParams(location.search).has('proba')||await navigator.xr?.isSessionSupported('immersive-ar').catch(()=>false)){await import('./android.js');document.getElementById('android').hidden=false;document.getElementById('cum').textContent='Pune piesa pe perete, apoi alege altă glazură din rândul de jos. AR-ul rămâne deschis.'}
+else if(/android/i.test(navigator.userAgent)) document.getElementById('cum').textContent='AR-ul nu pornește din browserul acesta. Încearcă în Chrome.';
 </script></body></html>

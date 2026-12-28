@@ -68,7 +68,7 @@ function cadru(t){ const dt=Math.min(.05,(t-ultim)/1000); ultim=t; const k=x=>1-
 
 // ---------- comenzi
 let tras=null; const stins=()=>$('indiciu').classList.add('gata');
-$('indiciu').textContent=tactil?'Trage ca să rotești. Apasă pe manete.':'Mișcă lumina cu mouse-ul. Apasă pe manete.';
+$('indiciu').textContent=tactil?'Trage ca să rotești piesa și apasă pe manete.':'Lumina urmează mouse-ul, iar manetele o aprind și o sting.';
 erou.addEventListener('pointermove',e=>{const b=erou.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*2-1,y=1-(e.clientY-b.top)/b.height*2; if(!st.atins){st.atins=1; setTimeout(stins,6000)} st.tlx=x; st.tly=y;
   if(tras){st.taz=clamp(tras.az-(e.clientX-tras.x)*.0052,-1.12,1.12); st.tel=clamp(tras.el+(e.clientY-tras.y)*(e.pointerType==='touch'?0:.0045),-.5,.75)} trezeste()});
 cv.addEventListener('pointerdown',e=>{tras={x:e.clientX,y:e.clientY,az:st.taz,el:st.tel}; st.atins=1; cv.setPointerCapture(e.pointerId)});
