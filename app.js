@@ -2,6 +2,8 @@
 import * as T from './lib/three-kit.js';
 const $=i=>document.getElementById(i), lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const liniste=matchMedia('(prefers-reduced-motion:reduce)').matches, tactil=matchMedia('(pointer:coarse)').matches;
+// Chrome, Edge și Firefox pe iPhone spun că nu știu rel=ar, dar îl deschid
+const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 
 // cheie, nume, lucioasă, câte piese, perete
 const G=[['granite','Granite',0,3,'#A9A49B'],['moss','Moss',1,3,'#CFC6B6'],['stracciatella','Stracciatella',1,3,'#7C5436'],['transylvanian-blue','Transylvanian Blue',1,3,'#C9CDD2'],['seashell-green','Seashell Green',1,3,'#6F7763'],['crumb','Crumb',0,3,'#5E6A66'],['limestone-beige','Limestone Beige',0,3,'#8B6F60'],['olive-green','Olive Green',1,3,'#C6C9C1'],['grained-ochre','Grained Ochre',0,3,'#39484A'],['steel-blue','Steel Blue',1,3,'#D3CEC4'],['burgundy','Burgundy',1,3,'#5B2A30'],['grained-black','Grained Black',0,3,'#B9AE9F'],
@@ -67,7 +69,7 @@ function cadru(t){ const dt=Math.min(.05,(t-ultim)/1000); ultim=t; const k=x=>1-
   if(vizibil&&(t-trezit<1600||U.t.value<1)) requestAnimationFrame(cadru); else ruleaza=false }
 
 // ---------- comenzi
-let tras=null; const stins=()=>$('indiciu').classList.add('gata');
+let tras=null; const stins=()=>{ if(iOS) $('indiciu').innerHTML='În AR poți atinge manetele,<br>iar porțelanul își schimbă glazura.'; else $('indiciu').classList.add('gata') };
 $('indiciu').textContent=tactil?'Trage ca să rotești piesa și apasă pe manete.':'Lumina urmează mouse-ul, iar manetele o aprind și o sting.';
 erou.addEventListener('pointermove',e=>{const b=erou.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*2-1,y=1-(e.clientY-b.top)/b.height*2; if(!st.atins){st.atins=1; setTimeout(stins,6000)} st.tlx=x; st.tly=y;
   if(tras){st.taz=clamp(tras.az-(e.clientX-tras.x)*.0052,-1.12,1.12); st.tel=clamp(tras.el+(e.clientY-tras.y)*(e.pointerType==='touch'?0:.0045),-.5,.75)} trezeste()});
@@ -90,8 +92,6 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{alege(G.findInde
 
 // AR: Quick Look pe iPhone, Scene Viewer pe Android; doar unde există fișierele
 fetch('ar/lista.json').then(r=>r.ok&&($('ar').hidden=false)).catch(()=>{});
-// Chrome, Edge și Firefox pe iPhone spun că nu știu rel=ar, dar îl deschid
-const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 $('ar').onclick=()=>{ const n=`${G[s.g][0]}-${s.v}`, a=document.createElement('a'); if(iOS||a.relList.supports('ar')){a.rel='ar'; a.append(new Image()); a.href=`ar/${n}.usdz#allowsContentScaling=0`; a.style.display='none'; document.body.append(a); a.click(); setTimeout(()=>a.remove(),2000)}
   else if(/android/i.test(navigator.userAgent)){a.href=`intent://arvr.google.com/scene-viewer/1.2?file=${encodeURIComponent(new URL(`ar/${n}.glb`,location))}&mode=ar_preferred&resizable=false&enable_vertical_placement=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;`; a.click()} else $('arinfo').showModal() };
 

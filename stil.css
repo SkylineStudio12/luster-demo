@@ -14,7 +14,7 @@ h1,h2{font-weight:200;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#c:active{cursor:grabbing}
 header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none}header a{pointer-events:auto;min-height:44px;display:inline-flex;align-items:center}header nav{display:flex;gap:28px}.marca{font-size:24px}
 .mnt{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px;border-radius:50%;-webkit-tap-highlight-color:transparent}
-.indiciu{position:absolute;left:50%;top:84px;transform:translateX(-50%);font-size:18px;white-space:nowrap;transition:opacity .6s;pointer-events:none}.indiciu.gata{opacity:0}
+.indiciu{text-align:center;line-height:1.35;position:absolute;left:50%;top:84px;transform:translateX(-50%);font-size:18px;white-space:nowrap;transition:opacity .6s;pointer-events:none}.indiciu.gata{opacity:0}
 .unelte{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .rd{width:60px;height:60px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 34%,transparent);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:border-color .25s}.rd:hover,.rd[aria-expanded=true]{border-color:currentColor}
 .rd svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.rdl span{display:none}
