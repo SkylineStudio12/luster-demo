@@ -6,6 +6,9 @@
 h1{font-weight:200;font-size:44px;line-height:1.05;margin:28px 0 14px}small{font-size:14px}
 .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:26px 0}.sw img{width:100%;border-radius:10px;display:block}
 .pill{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:1px solid currentColor;border-radius:40px;font:400 18px Jost,sans-serif;color:inherit;background:none;text-decoration:none;position:relative}.pill img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#strat{position:fixed;inset:0;z-index:2;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px 16px 26px;text-shadow:0 0 10px #000a}
+#strat .sus{display:flex;justify-content:space-between;align-items:center;gap:12px}#strat .pill{min-height:48px;padding:0 20px;font-size:17px;background:#0005}
+#nume{font-weight:200;font-size:40px;line-height:1.1;margin:10px 0}#glz{display:flex;gap:8px;overflow-x:auto;padding:3px}#glz button{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:12px;overflow:hidden;background:none}#glz img{width:100%;height:100%;display:block}#glz [aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
 #nota{margin-top:20px}a{color:inherit}[hidden]{display:none!important}
 </style></head><body>
 <small>Concept neoficial, test</small>
@@ -13,7 +16,11 @@ h1{font-weight:200;font-size:44px;line-height:1.05;margin:28px 0 14px}small{font
 <p id="cum">Deschide pagina pe telefon ca să pui piesa pe perete.</p>
 <div class="sw"><img src="../tex/granite-0-s.webp" alt="Granite"><img src="../tex/stracciatella-0-s.webp" alt="Stracciatella"><img src="../tex/transylvanian-blue-0-s.webp" alt="Transylvanian Blue"><img src="../tex/moss-0-s.webp" alt="Moss"><img src="../tex/burgundy-0-s.webp" alt="Burgundy"></div>
 <a class="pill" id="ios" rel="ar" href="glazuri.usdz#allowsContentScaling=0" hidden><img src="../tex/granite-0-s.webp" alt="">Pune pe perete</a>
+<button class="pill" id="android" hidden>Pune pe perete</button>
 <p id="nota"><a href="../">Înapoi la pagina demo</a></p>
-<script>
-if(document.createElement('a').relList.supports('ar')){ios.hidden=false;cum.textContent='După ce piesa stă pe perete, atinge-o. La fiecare atingere trece la glazura următoare.'}
+<div id="strat" hidden><div class="sus"><span id="spune"></span><button class="pill" id="iesi">Ieși</button></div><div><button class="pill" id="muta" hidden>Mută piesa</button><div id="nume"></div><div id="glz"></div></div></div>
+<script type="module">
+if(document.createElement('a').relList.supports('ar')){document.getElementById('ios').hidden=false;document.getElementById('cum').textContent='După ce piesa stă pe perete, atinge-o. La fiecare atingere trece la glazura următoare.'}
+else if(new URLSearchParams(location.search).has('proba')||await navigator.xr?.isSessionSupported('immersive-ar').catch(()=>false)){await import('./android.js');document.getElementById('android').hidden=false;document.getElementById('cum').textContent='Pune piesa pe perete, apoi alege glazura de jos. AR-ul rămâne deschis.'}
+else if(/android/i.test(navigator.userAgent)) document.getElementById('cum').textContent='Telefonul sau browserul acesta nu are AR în pagină. Încearcă în Chrome.';
 </script></body></html>
