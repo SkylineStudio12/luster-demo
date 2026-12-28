@@ -90,7 +90,9 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{alege(G.findInde
 
 // AR: Quick Look pe iPhone, Scene Viewer pe Android; doar unde există fișierele
 fetch('ar/lista.json').then(r=>r.ok&&($('ar').hidden=false)).catch(()=>{});
-$('ar').onclick=()=>{ const n=`${G[s.g][0]}-${s.v}`, a=document.createElement('a'); if(a.relList.supports('ar')){a.rel='ar'; a.append(new Image()); a.href=`ar/${n}.usdz#allowsContentScaling=0`; a.click()}
+// Chrome, Edge și Firefox pe iPhone spun că nu știu rel=ar, dar îl deschid
+const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+$('ar').onclick=()=>{ const n=`${G[s.g][0]}-${s.v}`, a=document.createElement('a'); if(iOS||a.relList.supports('ar')){a.rel='ar'; a.append(new Image()); a.href=`ar/${n}.usdz#allowsContentScaling=0`; a.style.display='none'; document.body.append(a); a.click(); setTimeout(()=>a.remove(),2000)}
   else if(/android/i.test(navigator.userAgent)){a.href=`intent://arvr.google.com/scene-viewer/1.2?file=${encodeURIComponent(new URL(`ar/${n}.glb`,location))}&mode=ar_preferred&resizable=false&enable_vertical_placement=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;`; a.click()} else $('arinfo').showModal() };
 
 $('dt').innerHTML=[-47,-24].map(x=>`<circle cx="${x}" r="8.1"/><circle cx="${x}" r="5.9"/><circle cx="${x}" r="3.8"/><circle cx="${x}" cy="-5" r="2.9"/>`).join('');
