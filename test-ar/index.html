@@ -1,4 +1,4 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Test AR, cinci glazuri</title>
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Test AR, manete și glazuri</title>
 <style>
 @font-face{font-family:Jost;src:url(../lib/latin-ext.woff2);font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Jost;src:url(../lib/latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
@@ -12,15 +12,15 @@ h1{font-weight:200;font-size:44px;line-height:1.05;margin:28px 0 14px}small{font
 #nota{margin-top:20px}a{color:inherit}[hidden]{display:none!important}
 </style></head><body>
 <small>Concept neoficial, test</small>
-<h1>Schimbă glazura direct pe perete</h1>
+<h1>Încearcă manetele pe peretele tău</h1>
 <p id="cum">Deschide pagina pe telefon ca să pui piesa pe perete.</p>
 <div class="sw"><img src="../tex/granite-0-s.webp" alt="Granite"><img src="../tex/stracciatella-0-s.webp" alt="Stracciatella"><img src="../tex/transylvanian-blue-0-s.webp" alt="Transylvanian Blue"><img src="../tex/moss-0-s.webp" alt="Moss"><img src="../tex/burgundy-0-s.webp" alt="Burgundy"></div>
-<a class="pill" id="ios" rel="ar" href="glazuri.usdz#allowsContentScaling=0" hidden><img src="../tex/granite-0-s.webp" alt="">Pune pe perete</a>
+<a class="pill" id="ios" rel="ar" href="manete.usdz#allowsContentScaling=0" hidden><img src="../tex/granite-0-s.webp" alt="">Pune pe perete</a>
 <button class="pill" id="android" hidden>Pune pe perete</button>
 <p id="nota"><a href="../">Înapoi la pagina demo</a></p>
 <div id="strat" hidden><div class="sus"><span id="spune"></span><button class="pill" id="iesi">Ieși</button></div><div><button class="pill" id="muta" hidden>Mută piesa</button><div id="nume"></div><div id="glz"></div></div></div>
 <script type="module">
-if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||document.createElement('a').relList.supports('ar')){document.getElementById('ios').hidden=false;document.getElementById('cum').textContent='După ce ai pus piesa pe perete, atinge-o ca să treacă la glazura următoare.'}
-else if(new URLSearchParams(location.search).has('proba')||await navigator.xr?.isSessionSupported('immersive-ar').catch(()=>false)){await import('./android.js');document.getElementById('android').hidden=false;document.getElementById('cum').textContent='Pune piesa pe perete, apoi alege altă glazură din rândul de jos. AR-ul rămâne deschis.'}
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1||document.createElement('a').relList.supports('ar')){document.getElementById('ios').hidden=false;document.getElementById('cum').textContent='După ce ai pus piesa pe perete, atinge o manetă ca să o basculezi. Dacă atingi porțelanul, trece la glazura următoare.'}
+else if(new URLSearchParams(location.search).has('proba')||await navigator.xr?.isSessionSupported('immersive-ar').catch(()=>false)){await import('./android.js?v=2');document.getElementById('android').hidden=false;document.getElementById('cum').textContent='Pune piesa pe perete, apoi atinge manetele sau alege altă glazură din rândul de jos. AR-ul rămâne deschis.'}
 else if(/android/i.test(navigator.userAgent)) document.getElementById('cum').textContent='AR-ul nu pornește din browserul acesta. Încearcă în Chrome.';
 </script></body></html>
